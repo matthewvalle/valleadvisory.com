@@ -40,8 +40,22 @@
   .prose p + p { margin-top: 18px; }
   .prose .big { font: 400 26px/1.45 var(--serif); color: var(--ink); }
 
+  .about { display: grid; grid-template-columns: 280px 1fr; gap: 48px; align-items: start; }
+  .portrait { position: relative; margin: 0; }
+  .portrait .photo { position: relative; margin-right: 14px; }
+  .portrait .photo::before { content: ""; position: absolute; inset: 14px -14px -14px 14px; border: 1px solid var(--accent); z-index: 0; }
+  .portrait picture, .portrait img { position: relative; z-index: 1; display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: #e9e6df; }
+  .portrait figcaption { margin-top: 36px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .portrait figcaption strong { display: block; font: 500 19px/1.3 var(--serif); letter-spacing: 0; text-transform: none; color: var(--ink); margin-bottom: 2px; }
+  .linkedin { display: inline-flex; align-items: center; gap: 9px; margin-top: 26px; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; color: var(--ink-soft); border-bottom: 1px solid var(--rule); padding-bottom: 5px; }
+  .linkedin:hover { color: var(--ink); border-color: var(--accent); }
+  .linkedin svg { width: 16px; height: 16px; fill: currentColor; }
+  .contact .links { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 14px 36px; align-items: baseline; }
+  .contact .links .linkedin { margin-top: 0; }
+  footer a { text-decoration: none; }
+  footer a:hover { color: var(--ink); }
   .contact .big { font: 400 26px/1.45 var(--serif); }
-  .contact a.email { display: inline-block; margin-top: 18px; font: 400 22px/1 var(--serif); text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 6px; }
+  .contact a.email { display: inline-block; font: 400 22px/1 var(--serif); text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 6px; }
   .contact a.email:hover { color: var(--accent); }
 
   footer { border-top: 1px solid var(--rule); padding: 30px 0 40px; font-size: 13px; color: var(--muted); }
@@ -51,7 +65,8 @@
     nav { display: none; }
     .hero { padding: 72px 0 64px; }
     section { padding: 60px 0; }
-    .grid, .services { grid-template-columns: 1fr; gap: 28px; }
+    .grid, .services, .about { grid-template-columns: 1fr; gap: 28px; }
+    .portrait { max-width: 300px; margin-bottom: 18px; }
     footer .wrap { flex-direction: column; gap: 6px; }
   }
 </style>
@@ -105,10 +120,20 @@
   <section id="about">
     <div class="wrap grid">
       <h2>About</h2>
-      <div class="prose">
-        <p class="big">Valle Advisory is led by Matthew Valle.</p>
-        <p>Matthew spent much of his career at a major US road builder, most recently in strategy and M&amp;A, and has since helped technology companies establish relationships with transportation agencies across the country.</p>
-        <p>He takes part in national industry working groups on open data standards and digital project delivery, and works at the intersection of the vendors building new tools and the agencies, contractors and associations that put them to use.</p>
+      <div class="about">
+        <figure class="portrait">
+          <div class="photo"><picture>
+            <source type="image/webp" srcset="/images/matthew-valle-480.webp 480w, /images/matthew-valle-960.webp 960w" sizes="(max-width: 760px) 300px, 280px">
+            <img src="/images/matthew-valle-480.jpg" srcset="/images/matthew-valle-480.jpg 480w, /images/matthew-valle-960.jpg 960w" sizes="(max-width: 760px) 300px, 280px" width="480" height="600" alt="Matthew Valle" loading="lazy">
+          </picture></div>
+          <figcaption><strong>Matthew Valle</strong>Founder</figcaption>
+        </figure>
+        <div class="prose">
+          <p class="big">Valle Advisory is led by Matthew Valle.</p>
+          <p>Matthew spent much of his career at a major US road builder, most recently in strategy and M&amp;A, and has since helped technology companies establish relationships with transportation agencies across the country.</p>
+          <p>He takes part in national industry working groups on open data standards and digital project delivery, and works at the intersection of the vendors building new tools and the agencies, contractors and associations that put them to use.</p>
+          <a class="linkedin" href="https://www.linkedin.com/in/matthewvalle" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>Connect on LinkedIn</a>
+        </div>
       </div>
     </div>
   </section>
@@ -118,7 +143,10 @@
       <h2>Contact</h2>
       <div>
         <p class="big">For engagement inquiries, please get in touch.</p>
-        <a class="email" href="mailto:info@valleadvisory.com">info@valleadvisory.com</a>
+        <div class="links">
+          <a class="email" href="mailto:info@valleadvisory.com">info@valleadvisory.com</a>
+          <a class="linkedin" href="https://www.linkedin.com/in/matthewvalle" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+        </div>
       </div>
     </div>
   </section>
@@ -127,7 +155,7 @@
 <footer>
   <div class="wrap">
     <span>&copy; <span id="y">2026</span> Valle Advisory</span>
-    <span>valleadvisory.com</span>
+    <a href="https://www.linkedin.com/in/matthewvalle" target="_blank" rel="noopener">LinkedIn</a>
   </div>
 </footer>
 <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
